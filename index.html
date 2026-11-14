@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The E-Millenial Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <div class="intro">
+        <nav class="nav">
+            <img src="assets/Images/EMS.svg" alt="Logo">
+
+            <ul class="nav-links">
+                <li><a href="#intro">Intro</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#shop">Shop</a></li>
+            </ul>
+
+            <div class="cart-icon" onclick="viewCart()">
+                <img src="assets/Images/cart.svg" alt="Cart">
+                <span class="count">0</span>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1>THE <br>E-MILLENIAL <br>STORE</h1>
+            <img src="assets/Images/heroImage.svg" alt="Hero Image">
+        </div>
+
+        <button class="shop-now">SHOP NOW</button>
+        </div>
+
+        <div class="about">
+            <p>E-Millenial Store is an hypothetical online store for gadgets<br>
+                we believe every 'Millenial' or 'Gen-Z' should have today.<br>
+                We've got laptops, tablets, smartwatches and other<br>
+                gadgets. Explore all our gadgets and choose the one that<br>
+                suits you.
+            </p>
+        </div>
+
+        <div class="shop">
+            <h2>OUR GADGETS</h2>
+            <div class="items"> 
+            <div class="item-card">
+                <img src="assets/Images/product1.png" alt="TV">
+                <p>SAMSUNG TV</p>
+                <button onclick="addtocart(this)" type="button" id="p1">ADD TO CART</button>
+            </div>
+            <div class="item-card">
+                <img src="assets/Images/product2.png" alt="Phone">
+                <p>PIXEL 4A</p>
+                <button onclick="addtocart(this)" type="button" id="p2">ADD TO CART</button>
+            </div>
+            <div class="item-card"> 
+                <img src="assets/Images/product3.png" alt="PS5">
+                <p>PS 5</p>
+                <button onclick="addtocart(this)" type="button" id="p3">ADD TO CART</button>
+            </div>
+            <div class="item-card">
+                <img src="assets/Images/product4.png" alt="Laptop">
+                <p>MACBOOK AIR</p>
+                <button onclick="addtocart(this)" type="button" id="p4">ADD TO CART</button>
+            </div>
+            <div class="item-card">
+                <img src="assets/Images/product5.png" alt="Smartwatch">
+                <p>APPLE WATCH</p>
+                <button onclick="addtocart(this)" type="button" id="p5">ADD TO CART</button>
+            </div>
+            <div class="item-card">
+                <img src="assets/Images/product6.png" alt="Headphones">
+                <p>AIRPODS</p>
+                <button onclick="addtocart(this)" type="button" id="p6">ADD TO CART</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <footer>
+                <img src="assets/Images/EMS.svg" alt="Logo">
+                <p> Designed and Crafted by a Frontend Ninja.</p>
+            </footer>
+        </div>
+    </section>
+
+    <dialog id="modal">
+    <section>
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cart-items"></tbody>
+        </table>
+    </section>
+    <section>
+        <form id="modal-form">
+            <input type="text" id="name" name="name" placeholder="Your Name" autofocus required><br>
+            <input type="email" id="email" name="email" placeholder="Your Email" required><br>
+            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required><br>
+        </form>
+    </section>
+    <section>
+        <div>
+            <h1>Total Amount to be Paid:</h1>
+            <h2 id="total" style="font: bold 35px/20px Arial, sans-serif;">$0.00</h2>
+        </div>
+    </section>
+    <section>
+        <div class="cart-actions">
+            <button id="shop">Continue Shopping</button>
+            <button id="checkout" onclick="checkout()" >Checkout</button>
+        </div>
+    </section>
+    </dialog>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <h2></h2>
+            <img src="assets/Images/check.svg" alt="Success">
+            <p>Summary</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <script src="payment.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
