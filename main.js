@@ -94,7 +94,10 @@ function renderCart() {
     const tbody = document.getElementById("cart-items");
     tbody.innerHTML = "";
 
-    document.querySelector(".count").textContent = cart.length;
+    document.querySelector(".count").textContent = cart.reduce(
+        (count, item) => count + item.quantity,
+        0
+    );
 
     let total = 0;
     for (const item of cart) {
@@ -180,15 +183,9 @@ function renderCart() {
     });
 }
 
-var continue_shopping = document.getElementById("shop");
+var continue_shopping = document.getElementById("continue-shopping");
 continue_shopping.addEventListener("click", function() {
     document.getElementById("modal").close();
 });
-
-window.onclick = function(event) {
-  if (event.target == modal) {
-    modal.style.display = "none";
-  }
-}
 
 

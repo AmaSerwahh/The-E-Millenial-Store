@@ -81,10 +81,12 @@
    font: normal 20px/20px Arial, sans-serif;
    text-align: center;
    display: block;
+   width: fit-content;
    padding: 20px 70px;
    margin: -30px auto 0;
    border-radius: 10px;
    border: none;
+   text-decoration: none;
 }
 
 .about{

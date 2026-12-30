@@ -8,7 +8,7 @@
 </head>
 <body>
     <section>
-        <div class="intro">
+        <div class="intro" id="intro">
         <nav class="nav">
             <img src="assets/Images/EMS.svg" alt="Logo">
 
@@ -29,19 +29,19 @@
             <img src="assets/Images/heroImage.svg" alt="Hero Image">
         </div>
 
-        <button class="shop-now">SHOP NOW</button>
+        <a href="#shop" class="shop-now">SHOP NOW</a>
         </div>
 
-        <div class="about">
-            <p>E-Millenial Store is an hypothetical online store for gadgets<br>
+        <div class="about" id="about">
+            <p>E-Millenial Store is a hypothetical online store for gadgets<br>
                 we believe every 'Millenial' or 'Gen-Z' should have today.<br>
-                We've got laptops, tablets, smartwatches and other<br>
-                gadgets. Explore all our gadgets and choose the one that<br>
-                suits you.
+                We've got mobile phones, laptops, smartwatches and other<br>
+                gadgets. Explore all our gadgets and choose the ones that<br>
+                suit you.
             </p>
         </div>
 
-        <div class="shop">
+        <div class="shop" id="shop">
             <h2>OUR GADGETS</h2>
             <div class="items"> 
             <div class="item-card">
@@ -103,7 +103,7 @@
         <form id="modal-form">
             <input type="text" id="name" name="name" placeholder="Your Name" autofocus required><br>
             <input type="email" id="email" name="email" placeholder="Your Email" required><br>
-            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required><br>
+            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" pattern="(?=(?:\D*\d){7,15}\D*$)\+?[0-9](?:[0-9]|\s|\(|\)|-)*[0-9]" title="Enter 7 to 15 digits, optionally separated by spaces, parentheses, or hyphens." required><br>
         </form>
     </section>
     <section>
@@ -114,7 +114,7 @@
     </section>
     <section>
         <div class="cart-actions">
-            <button id="shop">Continue Shopping</button>
+            <button id="continue-shopping">Continue Shopping</button>
             <button id="checkout" onclick="checkout()" >Checkout</button>
         </div>
     </section>

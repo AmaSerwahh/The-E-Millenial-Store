@@ -9,8 +9,8 @@ function checkout() {
         return;
     }
 
-    modal = document.getElementById("modal");
-    modal.close();
+    const cartModal = document.getElementById("modal");
+    cartModal.close();
 
     const email = document.getElementById("email").value;
     const amount = Math.round(
@@ -34,9 +34,15 @@ function checkout() {
         },
         onCancel: () => {
             console.log("onCancel");
+            if (!cartModal.open) {
+                cartModal.showModal();
+            }
         },
         onError: (error) => {
-            console.log("Error: ", error.message);
+            console.error("Payment error: ", error);
+            if (!cartModal.open) {
+                cartModal.showModal();
+            }
         }
     });
 }
@@ -55,13 +61,14 @@ function successMessage() {
     const firstName = document.getElementById("name").value.trim().split(/\s+/)[0];
     const heading = modalContent.querySelector("h2");
 
-    heading.textContent = "Thank you, ";
+    heading.textContent = "";
     const firstNameElement = document.createElement("span");
     firstNameElement.className = "customer-first-name";
     firstNameElement.textContent = firstName;
     heading.append(firstNameElement, document.createTextNode(", Your order has been received."));
 
     const tableBody = modalContent.querySelector("tbody");
+    tableBody.innerHTML = "";
     cart.forEach((item, index) => {
         const row = document.createElement('tr');
         for (const value of [index + 1, item.name, item.quantity]) {
@@ -71,6 +78,11 @@ function successMessage() {
         }
         tableBody.appendChild(row);
     });
+
+    const existingCloseButton = modalContent.querySelector("#closeModal");
+    if (existingCloseButton) {
+        existingCloseButton.remove();
+    }
 
     const closeModalButton = document.createElement('button');
     closeModalButton.id = "closeModal";
